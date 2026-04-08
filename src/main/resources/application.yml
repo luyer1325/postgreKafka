@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://192.168.1.100:5435/AWS?reWriteBatchedInserts=true #postgreSql
+#    url: jdbc:postgresql://192.168.1.100:5434/AWS?reWriteBatchedInserts=true #postgreSql
+#    url: jdbc:postgresql://192.168.1.100:5433/aws?reWriteBatchedInserts=true #timescaleDB
+    username: east
+    password: east01!@
+    driver-class-name: org.postgresql.Driver
+
+  kafka:
+    bootstrap-servers: 192.168.1.100:9092
+    consumer:
+      group-id: pg-group
+      auto-offset-reset: earliest
+      # 복잡한 설정 대신 기본 문자열 처리기 사용
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
